@@ -106,7 +106,7 @@ Core dependencies: PyTorch, LightGBM, scikit-learn, pandas, numpy, matplotlib, s
 
 1. Obtain OhioT1DM-2018 from the challenge site and place the XML files under `data/OhioT1DM-2018/Training/` and `data/OhioT1DM-2018/Testing/` (as in the original archive layout). For the simulated experiments, place the UVa/Padova simulator output files (`adult360_1.mat`, `adult360_2.mat`, `adult360_3.mat`) under `data/simulated/`.
 2. Run `notebooks/data_loading_ohiot1dm.ipynb` to build the base train/test tables.
-3. The ML notebooks (`ml_*`) perform feature engineering in-notebook and expect `train/val/test_enhanced_processed.csv` in the working directory; run the feature-engineering cells of `ml_ridge_30_60min.ipynb` once to export them from the base tables. The DL notebooks (`real_data_dl_*`) consume the base tables directly.
+3. The ML notebooks (`ml_*`) read `train/val/test_enhanced_processed.csv` from the working directory. The feature-engineering script that produced these files is **not included** in this repository; the ML results in `results/` were obtained with those tables and cannot be reproduced from the base tables alone. The DL notebooks (`real_data_dl_*`) consume the base tables directly.
 4. Run the model notebooks (`real_data_dl_*`, `ml_*`, `simulated_env_*`).
 5. Compare against the shipped metrics in `results/`.
 
@@ -135,6 +135,13 @@ If this work is useful to your research, please cite the paper:
   year      = {2025}
 }
 ```
+
+## Known Limitations
+
+- **No data redistribution.** The OhioT1DM-2018 and UVa/Padova datasets are not included and must be obtained from their respective providers. Per-sample prediction files with ground-truth values were removed from this repository; only aggregated metrics remain under `results/`.
+- **ML feature engineering not included.** The script that built the `*_enhanced_processed.csv` tables for the ML baselines is not part of this repository, so the ML results cannot be regenerated from the base tables alone.
+- **Checkpoint restore fix (2026-12).** The real-data DL notebooks originally saved the best-epoch weights with `state_dict().copy()`, a shallow copy that lets the optimizer overwrite the stored tensors in place. It has been replaced with a per-tensor `clone()`. The weights shipped under `models/` and the real-data DL metrics in `results/` were produced **before** this fix; re-running the notebooks will produce updated numbers.
+- **Not a controlled comparison.** ML and DL pipelines differ in sample filtering, feature sets and metric aggregation; results across the two families are not directly comparable.
 
 ## License
 
