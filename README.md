@@ -48,8 +48,6 @@ github-glucose-prediction/
 │   ├── metrics_summary_simulated_*.csv      # Per-patient RMSE / MAE / R² (simulated)
 │   ├── detailed_model_summary_simulated_*.csv
 │   ├── experiment_summary_simulated_*.json
-│   ├── predictions_simulated_*_patient*.csv # Simulated predictions (30/60-min, 3 virtual patients)
-│   ├── predictions_clinical_*.csv           # Clinical ML predictions (Ridge/RF/LightGBM, 30/60-min)
 │   └── figures/                             # Prediction curves, 30-min & 60-min, real & simulated
 ├── data_docs/
 │   └── ohiot1dm_reference.txt      # Dataset citations
@@ -142,6 +140,8 @@ If this work is useful to your research, please cite the paper:
 - **ML feature engineering not included.** The script that built the `*_enhanced_processed.csv` tables for the ML baselines is not part of this repository, so the ML results cannot be regenerated from the base tables alone.
 - **Checkpoint restore fix (2026-12).** The real-data DL notebooks originally saved the best-epoch weights with `state_dict().copy()`, a shallow copy that lets the optimizer overwrite the stored tensors in place. It has been replaced with a per-tensor `clone()`. The weights shipped under `models/` and the real-data DL metrics in `results/` were produced **before** this fix; re-running the notebooks will produce updated numbers.
 - **Not a controlled comparison.** ML and DL pipelines differ in sample filtering, feature sets and metric aggregation; results across the two families are not directly comparable.
+- **Zero-filled ML evaluation rows.** The ML pipeline resamples raw samples onto a 5-minute grid; rows inside a gap of up to 30 minutes retain `glucose = 0` while the future target is a real measurement. The clinical test table contains 136 such rows (529 in train, 130 in validation). On these rows the 30-min LightGBM RMSE is 58.95; excluding them changes the per-patient mean RMSE from 20.31 to 19.65 (60-min: 32.57 to 32.21). The paper's forward-filling description (Section 2.2.3) does not match this behavior. The DL pipeline is not affected because its windows are built on interpolated, gap-checked sequences.
+- **Post-publication persistence check.** Neither paper reports a persistence baseline. A post-publication, zero-order check (predict the last observed value), recomputed on the same clinical test split with a strict no-gap rule, gives RMSE **22.57 ± 2.48** at 30 minutes and **36.77 ± 3.29** at 60 minutes. Against this check, the reported LSTM (18.37) and GRU (30.90) results correspond to improvements of approximately 18% and 16%, respectively. These values are a retrospective sensitivity check, not results reported in the papers.
 
 ## License
 
