@@ -17,7 +17,7 @@ This repository implements and compares **machine learning** (Ridge, Random Fore
 - **Two published conference papers** (both single-author), each recognized with a **Best Paper Honorable Award** and **EI indexing**.
 - **Dual environments**: experiments on the clinical **OhioT1DM-2018** dataset and **UVa/Padova simulator** data.
 - **Dual horizons**: 30-minute and 60-minute prediction tasks.
-- **Six models compared** under a unified data preprocessing and evaluation pipeline.
+- **Six models compared**: three ML baselines (Ridge, Random Forest, LightGBM) and three DL models (LSTM, GRU, Transformer), evaluated per patient in both environments. The ML and DL pipelines are not a controlled head-to-head comparison; see [Known Limitations](#known-limitations).
 - **Patient-level evaluation**: per-patient detailed prediction curves in addition to aggregate metrics.
 
 ## Model Performance (Simulated Environment, 30-min horizon, per-patient RMSE — Patient 1 shown as an example; full tables in `results/`)
@@ -31,7 +31,7 @@ This repository implements and compares **machine learning** (Ridge, Random Fore
 ## Repository Structure
 
 ```
-github-glucose-prediction/
+glucose-prediction/
 ├── notebooks/                      # Experiment notebooks (outputs cleared)
 │   ├── data_loading_ohiot1dm.ipynb     # OhioT1DM-2018 XML parsing & feature extraction
 │   ├── data_simulation_pytorch.ipynb   # UVa/Padova simulator data handling (PyTorch)
