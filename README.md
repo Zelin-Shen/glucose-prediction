@@ -22,9 +22,11 @@ This repository implements and compares **machine learning** (Ridge, Random Fore
 
 ## Results Reported in the Papers
 
-Mean ± SD across patients on the test sets, as published in the ISAIMS 2025 paper (30-minute horizon). RMSE and MAE are in mg/dL. These are the numbers reported in the paper; for post-publication checks and caveats, see [Known Limitations](#known-limitations).
+Mean ± SD across patients on the test sets, as published in the papers. RMSE and MAE are in mg/dL. These are the numbers reported in the papers; for post-publication checks and caveats, see [Known Limitations](#known-limitations).
 
 ### Clinical data (OhioT1DM-2018, 6 patients)
+
+**30-minute horizon** (ISAIMS 2025)
 
 | Model | RMSE | MAE | R² |
 |---|---|---|---|
@@ -35,7 +37,20 @@ Mean ± SD across patients on the test sets, as published in the ISAIMS 2025 pap
 | GRU | 18.57 ± 1.76 | **12.74 ± 1.19** | 0.8825 ± 0.0408 |
 | Transformer | 20.01 ± 2.26 | 14.02 ± 1.25 | 0.8647 ± 0.0453 |
 
+**60-minute horizon** (AIBDF 2025)
+
+| Model | RMSE | MAE | R² |
+|---|---|---|---|
+| Ridge | 35.61 ± 2.78 | 26.22 ± 2.15 | 0.5910 ± 0.0709 |
+| Random Forest | 32.71 ± 2.05 | 24.07 ± 1.95 | 0.6473 ± 0.0975 |
+| LightGBM | 32.57 ± 2.29 | 23.82 ± 2.04 | 0.6501 ± 0.0980 |
+| LSTM | 32.18 ± 1.24 | 23.38 ± 1.32 | 0.6536 ± 0.1138 |
+| GRU | **30.90 ± 1.52** | **22.58 ± 0.90** | **0.6804 ± 0.1036** |
+| Transformer | 33.82 ± 1.92 | 24.65 ± 1.05 | 0.6195 ± 0.1197 |
+
 ### Simulated data (UVa/Padova, 3 virtual adult patients)
+
+**30-minute horizon** (ISAIMS 2025)
 
 | Model | RMSE | MAE | R² |
 |---|---|---|---|
@@ -46,7 +61,18 @@ Mean ± SD across patients on the test sets, as published in the ISAIMS 2025 pap
 | GRU | 7.47 ± 0.39 | 5.66 ± 0.23 | 0.9576 ± 0.0084 |
 | Transformer | 8.99 ± 0.49 | 6.70 ± 0.36 | 0.9388 ± 0.0116 |
 
-*Per-patient simulated-environment metric tables for both horizons are in `results/`. The 60-minute results are reported in the AIBDF 2025 paper.*
+**60-minute horizon** (AIBDF 2025)
+
+| Model | RMSE | MAE | R² |
+|---|---|---|---|
+| Ridge | 18.46 ± 1.78 | 12.07 ± 1.24 | 0.7461 ± 0.0333 |
+| Random Forest | 17.80 ± 2.05 | 11.91 ± 1.16 | 0.7661 ± 0.0193 |
+| LightGBM | 17.27 ± 2.06 | 11.56 ± 1.18 | 0.7800 ± 0.0163 |
+| LSTM | **16.77 ± 1.86** | **10.98 ± 0.94** | **0.7920 ± 0.0181** |
+| GRU | 16.85 ± 1.94 | 11.02 ± 0.90 | 0.7906 ± 0.0161 |
+| Transformer | 17.22 ± 1.97 | 11.52 ± 1.23 | 0.7811 ± 0.0171 |
+
+*Per-patient simulated-environment metric tables for both horizons are in `results/`.*
 
 ## Repository Structure
 
