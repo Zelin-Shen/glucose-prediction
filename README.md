@@ -20,13 +20,33 @@ This repository implements and compares **machine learning** (Ridge, Random Fore
 - **Six models compared**: three ML baselines (Ridge, Random Forest, LightGBM) and three DL models (LSTM, GRU, Transformer), evaluated per patient in both environments. The ML and DL pipelines are not a controlled head-to-head comparison; see [Known Limitations](#known-limitations).
 - **Patient-level evaluation**: per-patient detailed prediction curves in addition to aggregate metrics.
 
-## Model Performance (Simulated Environment, 30-min horizon, per-patient RMSE — Patient 1 shown as an example; full tables in `results/`)
+## Results Reported in the Papers
 
-| Patient | Ridge | Random Forest | LightGBM | LSTM | GRU | Transformer |
-|---|---|---|---|---|---|---|
-| 1 | 7.52 | 8.48 | 8.32 | **7.22** | 7.29 | 8.86 |
+Mean ± SD across patients on the test sets, as published in the ISAIMS 2025 paper (30-minute horizon). RMSE and MAE are in mg/dL. These are the numbers reported in the paper; for post-publication checks and caveats, see [Known Limitations](#known-limitations).
 
-*See `results/` for complete simulated-environment metric tables (30/60-min) across all patients; real-world experiment metrics are reported in the papers.*
+### Clinical data (OhioT1DM-2018, 6 patients)
+
+| Model | RMSE | MAE | R² |
+|---|---|---|---|
+| Ridge | 24.75 ± 3.35 | 16.69 ± 1.56 | 0.8051 ± 0.0296 |
+| Random Forest | 20.40 ± 2.14 | 14.10 ± 1.42 | 0.8626 ± 0.0412 |
+| LightGBM | 20.31 ± 2.10 | 14.07 ± 1.43 | 0.8633 ± 0.0426 |
+| LSTM | **18.37 ± 1.75** | 12.79 ± 1.20 | **0.8856 ± 0.0386** |
+| GRU | 18.57 ± 1.76 | **12.74 ± 1.19** | 0.8825 ± 0.0408 |
+| Transformer | 20.01 ± 2.26 | 14.02 ± 1.25 | 0.8647 ± 0.0453 |
+
+### Simulated data (UVa/Padova, 3 virtual adult patients)
+
+| Model | RMSE | MAE | R² |
+|---|---|---|---|
+| Ridge | 7.85 ± 0.45 | 5.89 ± 0.29 | 0.9533 ± 0.0095 |
+| Random Forest | 8.70 ± 0.49 | 6.42 ± 0.34 | 0.9427 ± 0.0109 |
+| LightGBM | 8.58 ± 0.51 | 6.36 ± 0.34 | 0.9443 ± 0.0105 |
+| LSTM | **7.42 ± 0.37** | **5.53 ± 0.23** | **0.9582 ± 0.0086** |
+| GRU | 7.47 ± 0.39 | 5.66 ± 0.23 | 0.9576 ± 0.0084 |
+| Transformer | 8.99 ± 0.49 | 6.70 ± 0.36 | 0.9388 ± 0.0116 |
+
+*Per-patient simulated-environment metric tables for both horizons are in `results/`. The 60-minute results are reported in the AIBDF 2025 paper.*
 
 ## Repository Structure
 
